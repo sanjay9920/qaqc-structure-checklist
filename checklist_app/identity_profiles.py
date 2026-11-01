@@ -23,6 +23,30 @@ TEST_KEYWORDS = (
 )
 
 PROFILE_FIELDS = {
+    "tracker": [
+        {
+            "key": "mcu_number",
+            "label": "MCU No.",
+            "placeholder": "e.g. MCU-1",
+            "required": True,
+        },
+        {
+            "key": "table_number",
+            "label": "Table No.",
+            "placeholder": "e.g. TABLE-001",
+            "required": True,
+        },
+        {
+            "key": "engineer_name",
+            "label": "Engineer Name",
+            "placeholder": "Execution team engineer name",
+        },
+        {
+            "key": "signature_reference",
+            "label": "Signature Reference / Sign-off Name",
+            "placeholder": "Enter sign-off name or signed sheet reference",
+        },
+    ],
     "cable": [
         {
             "key": "from_location",
@@ -91,6 +115,7 @@ IDENTITY_DETAIL_LIMITS = {
 }
 
 TEMPLATE_CODE_OVERRIDES = {
+    "tracker-checklist": "TRK",
     "smb-installation": "SMBI",
     "scada-installation": "SCI",
 }
@@ -99,6 +124,8 @@ TEMPLATE_CODE_OVERRIDES = {
 def _profile_type(template):
     template_id = str(template.get("template_id") or "").lower()
     name = str(template.get("name") or "").lower()
+    if template_id == "tracker-checklist":
+        return "tracker"
     if template_id in CABLE_TEMPLATE_IDS:
         return "cable"
     if any(keyword in template_id or keyword in name for keyword in TEST_KEYWORDS):
@@ -117,7 +144,12 @@ def _template_code(name):
 def get_identity_profile(template):
     profile_type = _profile_type(template)
     template_id = str(template.get("template_id") or "").lower()
-    if profile_type == "cable":
+    if profile_type == "tracker":
+        primary_label = "Node Controller ID / Tracker No."
+        primary_placeholder = "e.g. TRACKER-001 or NC-001"
+        specification_label = "Tracker Model / Specification"
+        specification_placeholder = "Enter tracker model or specification"
+    elif profile_type == "cable":
         primary_label = "Cable / Circuit ID"
         primary_placeholder = "e.g. AC-B01-0001"
         specification_label = "Cable Size / Type"

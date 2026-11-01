@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "template_count": 45,
+  "version": 4,
+  "template_count": 46,
   "templates": [
     {
       "template_id": "cable-laying",
@@ -16321,6 +16321,249 @@
           "value_enabled": true,
           "value_label": "Cable ID / Observation",
           "value_hint": "Enter cable ID and observation"
+        }
+      ]
+    },
+    {
+      "template_id": "tracker-checklist",
+      "name": "Tracker Checklist",
+      "source_sheet": "Tracker Commissioning Checklist - Activity-1",
+      "format_no": "",
+      "order": 460,
+      "points": [
+        {
+          "item_id": "point-001",
+          "label": "Node controller mounting on MMS",
+          "order": 10,
+          "check_type": "Visual",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Mounting Observation",
+              "unit": "",
+              "placeholder": "Enter mounting inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Mounting Observation",
+          "value_hint": "Enter mounting inspection result"
+        },
+        {
+          "item_id": "point-002",
+          "label": "Long charging module installation on MMS",
+          "order": 20,
+          "check_type": "Visual",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Installation Observation",
+              "unit": "",
+              "placeholder": "Enter charging module installation result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Installation Observation",
+          "value_hint": "Enter charging module installation result"
+        },
+        {
+          "item_id": "point-003",
+          "label": "Long charging module to node controller cable connections",
+          "order": 30,
+          "check_type": "Visual",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Cable Connection Observation",
+              "unit": "",
+              "placeholder": "Enter cable connection inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Cable Connection Observation",
+          "value_hint": "Enter cable connection inspection result"
+        },
+        {
+          "item_id": "point-004",
+          "label": "Node controller fuse status",
+          "order": 40,
+          "check_type": "Visual",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Fuse Status",
+              "unit": "",
+              "placeholder": "Enter fuse status",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Fuse Status",
+          "value_hint": "Enter fuse status"
+        },
+        {
+          "item_id": "point-005",
+          "label": "Node controller battery / charging status (Green LED)",
+          "order": 50,
+          "check_type": "Visual",
+          "acceptance_criteria": "Green LED",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Battery / Charging Status",
+              "unit": "",
+              "placeholder": "Enter battery, charging and Green LED status",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Battery / Charging Status",
+          "value_hint": "Enter battery, charging and Green LED status"
+        },
+        {
+          "item_id": "point-006",
+          "label": "Actuator installation on MMS",
+          "order": 60,
+          "check_type": "Visual",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Actuator Installation Observation",
+              "unit": "",
+              "placeholder": "Enter actuator installation result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Actuator Installation Observation",
+          "value_hint": "Enter actuator installation result"
+        },
+        {
+          "item_id": "point-007",
+          "label": "Actuator body earthing with MMS",
+          "order": 70,
+          "check_type": "Visual",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Body Earthing Observation",
+              "unit": "",
+              "placeholder": "Enter actuator body earthing result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Body Earthing Observation",
+          "value_hint": "Enter actuator body earthing result"
+        },
+        {
+          "item_id": "point-008",
+          "label": "Actuator power cable connection with node controller",
+          "order": 80,
+          "check_type": "Visual",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Power Cable Connection Observation",
+              "unit": "",
+              "placeholder": "Enter power cable connection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Power Cable Connection Observation",
+          "value_hint": "Enter power cable connection result"
+        },
+        {
+          "item_id": "point-009",
+          "label": "Node control EPB status (in Release state)",
+          "order": 90,
+          "check_type": "Visual",
+          "acceptance_criteria": "Release state",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "EPB Status",
+              "unit": "",
+              "placeholder": "Enter EPB status; verify Release state",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "EPB Status",
+          "value_hint": "Enter EPB status; verify Release state"
+        },
+        {
+          "item_id": "point-010",
+          "label": "Pitch area clearance both sides of the tracker MMS",
+          "order": 100,
+          "check_type": "Measurement",
+          "acceptance_criteria": "",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "clearance_left",
+              "label": "Left-side Clearance",
+              "unit": "mm",
+              "placeholder": "Enter actual left-side clearance",
+              "default": ""
+            },
+            {
+              "key": "clearance_right",
+              "label": "Right-side Clearance",
+              "unit": "mm",
+              "placeholder": "Enter actual right-side clearance",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Left-side Clearance",
+          "value_hint": "Enter actual left-side clearance"
+        },
+        {
+          "item_id": "point-011",
+          "label": "TEX screw installed on both primary and secondary table (6 each)",
+          "order": 110,
+          "check_type": "Visual",
+          "acceptance_criteria": "6 screws each on primary and secondary table",
+          "section": "Activity-1 - Checked by Execution Team",
+          "measurement_fields": [
+            {
+              "key": "primary_count",
+              "label": "Primary Table Screw Quantity",
+              "unit": "Nos.",
+              "placeholder": "Enter actual primary table screw quantity",
+              "default": ""
+            },
+            {
+              "key": "secondary_count",
+              "label": "Secondary Table Screw Quantity",
+              "unit": "Nos.",
+              "placeholder": "Enter actual secondary table screw quantity",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Primary Table Screw Quantity",
+          "value_hint": "Enter actual primary table screw quantity"
         }
       ]
     }

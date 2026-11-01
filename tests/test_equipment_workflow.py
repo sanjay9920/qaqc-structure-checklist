@@ -775,10 +775,79 @@ class EquipmentWorkflowTests(unittest.TestCase):
         )
         self.assertEqual(too_long.status_code, 400)
 
+    def test_tracker_record_keeps_image_fields_and_independent_progress(self):
+        database = FakeFirestore()
+        user = {"email": "execution@example.com", "uid": "execution-user"}
+        identity = {
+            "mcu_number": "MCU-2",
+            "table_number": "TABLE-032",
+            "engineer_name": "Site Engineer",
+            "signature_reference": "Signed sheet ACT1-032",
+        }
+        record = create_equipment_checklist(
+            database, "150 MW AKOLA SITE", "11", "tracker-checklist", "01",
+            user["email"], equipment_identification="NC-032",
+            vendor_name="Tracker Vendor", identity_details=identity,
+        )
+        other = create_equipment_checklist(
+            database, "150 MW AKOLA SITE", "11", "tracker-checklist", "02",
+            user["email"], equipment_identification="NC-033",
+            identity_details={"mcu_number": "MCU-2", "table_number": "TABLE-033"},
+        )
+        self.assertEqual(record["counts"]["total"], 11)
+        self.assertEqual(record["identity_details"], identity)
+        self.assertIn("-TRK-B11-0001", record["work_id"])
+        self.assertEqual(record["checklist"][4]["acceptance_criteria"], "Green LED")
+        self.assertEqual(record["checklist"][8]["acceptance_criteria"], "Release state")
+        self.assertIn("6 screws each", record["checklist"][10]["acceptance_criteria"])
+        record = update_equipment_measurements(
+            database, record["equipment_id"], "point-010",
+            {"clearance_left": "120", "clearance_right": "125"}, user,
+        )
+        record = update_equipment_measurements(
+            database, record["equipment_id"], "point-011",
+            {"primary_count": "6", "secondary_count": "6"}, user,
+        )
+        record = update_equipment_status(
+            database, record["equipment_id"], "point-011", "completed", user,
+        )
+        self.assertEqual(record["checklist"][9]["measurements"]["clearance_right"], "125")
+        self.assertEqual(record["counts"]["completed"], 1)
+        self.assertEqual(other["counts"]["completed"], 0)
+        fixed_tilt = get_active_checklist_items(database)
+        self.assertFalse(any("Node controller" in item["label"] for item in fixed_tilt))
+
+        client = build_test_app(database, logged_in=True).test_client()
+        dashboard_url = (
+            "/admin/equipment-dashboard/tracker-checklist"
+            "?project=150-MW-AKOLA-SITE&block=BLOCK-11"
+        )
+        page = client.get(dashboard_url)
+        self.assertEqual(page.status_code, 200)
+        for label in (b"MCU No.", b"Table No.", b"Engineer Name", b"Signature Reference"):
+            self.assertIn(label, page.data)
+        search = client.get(
+            "/admin/api/equipment-dashboard/tracker-checklist"
+            "?project=150-MW-AKOLA-SITE&block=BLOCK-11&q=TABLE-032"
+        ).get_json()
+        self.assertEqual(search["pagination"]["total"], 1)
+        self.assertEqual(search["records"][0]["equipment_identification"], "NC-032")
+
+        public_client = build_test_app(database, logged_in=False).test_client()
+        page = public_client.get(f"/equipment/{record['equipment_id']}")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"Tracker Checklist", page.data)
+        self.assertIn(b"TABLE-032", page.data)
+        response = public_client.post(
+            f"/api/equipment/{record['equipment_id']}/items/point-001/measurements",
+            json={"measurements": {"observation": "Complete"}},
+        )
+        self.assertEqual(response.status_code, 401)
+
     def test_every_excel_checklist_has_correct_observation_schema(self):
         catalog = get_equipment_catalog()
-        self.assertEqual(len(catalog), 45)
-        self.assertEqual(sum(len(item["points"]) for item in catalog), 586)
+        self.assertEqual(len(catalog), 46)
+        self.assertEqual(sum(len(item["points"]) for item in catalog), 597)
         names = {item["name"] for item in catalog}
         self.assertTrue(
             {
@@ -810,7 +879,7 @@ class EquipmentWorkflowTests(unittest.TestCase):
 
         for template in catalog:
             profile = template.get("identity_profile") or {}
-            self.assertIn(profile.get("type"), {"cable", "test", "equipment"})
+            self.assertIn(profile.get("type"), {"cable", "test", "equipment", "tracker"})
             self.assertTrue(profile.get("code"))
             self.assertTrue(profile.get("primary_label"))
             self.assertTrue(profile.get("specification_label"))
@@ -908,7 +977,8 @@ class EquipmentWorkflowTests(unittest.TestCase):
         page = client.get(url)
         self.assertEqual(page.status_code, 200)
         for expected in [
-            b"45 types",
+            b"46 types",
+            b"Tracker Checklist",
             b"AC Cable Laying",
             b"DC Cable Laying",
             b"AC Cable Termination",
@@ -918,7 +988,7 @@ class EquipmentWorkflowTests(unittest.TestCase):
             b"SCB-1",
             b"240 SQMM",
             b"Browse Checklist Library",
-            b"45 types",
+            b"46 types",
             b"Open Dashboard",
             b"in progress",
             b"not started",
@@ -958,7 +1028,7 @@ class EquipmentWorkflowTests(unittest.TestCase):
         self.assertEqual(payload["smart_tracking"]["open_records"], 2)
         self.assertEqual(payload["smart_tracking"]["pending_points"], 29)
         self.assertEqual(payload["equipment_records"][0]["equipment_id"], record["equipment_id"])
-        self.assertEqual(len(payload["equipment_template_summaries"]), 45)
+        self.assertEqual(len(payload["equipment_template_summaries"]), 46)
         cable_summary = next(
             item
             for item in payload["equipment_template_summaries"]
