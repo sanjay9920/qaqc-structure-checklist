@@ -38,13 +38,13 @@ PROFILE_FIELDS = {
         },
         {
             "key": "engineer_name",
-            "label": "Engineer Name",
-            "placeholder": "Execution team engineer name",
+            "label": "Execution Engineer",
+            "placeholder": "Enter execution engineer name",
         },
         {
             "key": "signature_reference",
-            "label": "Signature Reference / Sign-off Name",
-            "placeholder": "Enter sign-off name or signed sheet reference",
+            "label": "Verified QA/QC Engineer",
+            "placeholder": "Enter verifying QA/QC engineer name",
         },
     ],
     "cable": [

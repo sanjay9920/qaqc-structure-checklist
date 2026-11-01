@@ -824,7 +824,7 @@ class EquipmentWorkflowTests(unittest.TestCase):
         )
         page = client.get(dashboard_url)
         self.assertEqual(page.status_code, 200)
-        for label in (b"MCU No.", b"Table No.", b"Engineer Name", b"Signature Reference"):
+        for label in (b"MCU No.", b"Table No.", b"Execution Engineer", b"Verified QA/QC Engineer"):
             self.assertIn(label, page.data)
         search = client.get(
             "/admin/api/equipment-dashboard/tracker-checklist"
