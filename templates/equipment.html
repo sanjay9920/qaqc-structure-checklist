@@ -14,10 +14,10 @@
       <p class="equipment-record-id mb-0">{{ equipment.work_id }} · Record {{ equipment.record_number }} · {{ equipment.format_no }}</p>
     </div>
     <div class="structure-header-actions">
-      {% if can_edit_equipment %}
+      {% if current_user %}
         <a class="btn btn-outline-danger" href="{{ url_for('admin_export_checklists_pdf', equipment_id=equipment.equipment_id) }}">
           <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-          Download PDF
+          Download This Checklist PDF
         </a>
       {% endif %}
       {% if can_edit_equipment %}

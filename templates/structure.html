@@ -21,10 +21,10 @@
       <h1 class="structure-title mb-0">{{ structure.structure_id }}</h1>
     </div>
     <div class="structure-header-actions">
-      {% if can_edit_structure %}
+      {% if current_user %}
         <a class="btn btn-outline-danger" href="{{ url_for('admin_export_checklists_pdf', structure_id=structure.structure_id) }}">
           <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-          Download PDF
+          Download This Checklist PDF
         </a>
       {% endif %}
       {% if can_edit_structure and structure.project and structure.block %}
