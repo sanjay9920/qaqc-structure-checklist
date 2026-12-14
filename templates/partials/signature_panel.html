@@ -1,0 +1,44 @@
+<section class="signature-panel" aria-labelledby="signaturePanelTitle" data-signature-panel data-signature-endpoint="{{ signature_endpoint }}">
+  <div class="signature-panel-heading">
+    <div>
+      <p class="eyebrow mb-1">Checklist sign-off</p>
+      <h2 id="signaturePanelTitle">E-signatures</h2>
+      <p class="text-muted mb-0">Execution, Quality / QA-QC and Client sign-off for this checklist.</p>
+    </div>
+    <span class="signature-count">3 sign-offs</span>
+  </div>
+  <div class="signature-grid">
+    {% for role_key, role_label in signature_roles %}
+      {% set saved_signature = signatures.get(role_key, {}) %}
+      <article class="signature-card" data-signature-role="{{ role_key }}">
+        <h3>{{ role_label }}</h3>
+        <label class="form-label" for="signatureName-{{ role_key }}">Signer name</label>
+        <input
+          id="signatureName-{{ role_key }}"
+          class="form-control signature-name"
+          type="text"
+          maxlength="120"
+          value="{{ saved_signature.get('signer_name', '') }}"
+          placeholder="Enter signer name"
+          {% if not can_edit %}disabled{% endif %}
+        >
+        {% if saved_signature.get('image') %}
+          <div class="saved-signature">
+            <img src="data:image/png;base64,{{ saved_signature.image }}" alt="Saved {{ role_label }} e-signature">
+            <p class="signature-meta mb-0">Signed by {{ saved_signature.get('signed_by') or saved_signature.get('signer_name') }} · {{ saved_signature.get('signed_at', '') | replace('T', ' ') | replace('+00:00', ' UTC') }}</p>
+          </div>
+        {% else %}
+          <div class="saved-signature signature-empty">No signature saved yet.</div>
+        {% endif %}
+        <canvas class="signature-canvas" width="800" height="220" aria-label="Draw {{ role_label }} signature" {% if not can_edit %}hidden{% endif %}></canvas>
+        {% if can_edit %}
+          <div class="signature-actions">
+            <button type="button" class="btn btn-sm btn-outline-secondary clear-signature-pad">Clear pad</button>
+            <button type="button" class="btn btn-sm btn-primary save-signature">Save e-signature</button>
+          </div>
+          <p class="signature-save-message" aria-live="polite"></p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

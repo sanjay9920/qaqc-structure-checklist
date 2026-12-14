@@ -1,4 +1,5 @@
 from datetime import datetime
+import base64
 from io import BytesIO
 import re
 from xml.sax.saxutils import escape
@@ -10,6 +11,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import (
     KeepTogether,
+    Image,
     LongTable,
     Paragraph,
     SimpleDocTemplate,
@@ -74,6 +76,7 @@ def _record_rows(structures, equipment_records, project_name=""):
                 "identity_details": [],
                 "counts": structure.get("counts") or {},
                 "final_remark": structure.get("final_remark", ""),
+                "signatures": structure.get("signatures") or {},
                 "checklist": structure.get("checklist") or [],
             }
         )
@@ -97,6 +100,7 @@ def _record_rows(structures, equipment_records, project_name=""):
                 "identity_details": identity_details,
                 "counts": record.get("counts") or {},
                 "final_remark": record.get("final_remark", ""),
+                "signatures": record.get("signatures") or {},
                 "checklist": record.get("checklist") or [],
             }
         )
@@ -190,6 +194,22 @@ def _styles():
             fontSize=10,
             leading=14,
             alignment=TA_CENTER,
+            textColor=MUTED,
+        ),
+        "signature_label": ParagraphStyle(
+            "ChecklistSignatureLabel",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=8,
+            leading=10,
+            textColor=INK,
+        ),
+        "signature_meta": ParagraphStyle(
+            "ChecklistSignatureMeta",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=6,
+            leading=8,
             textColor=MUTED,
         ),
     }
@@ -342,6 +362,67 @@ def build_checklists_pdf(
                     ),
                 ]
             )
+        signatures = record["signatures"]
+        role_labels = (
+            ("execution", "Execution Engineer"),
+            ("quality", "Quality / QA-QC Engineer"),
+            ("client", "Client Representative"),
+        )
+        signature_cells = []
+        for role, label in role_labels:
+            signed = signatures.get(role) or {}
+            cell_content = [Paragraph(_text(label), styles["signature_label"])]
+            if signed.get("image"):
+                try:
+                    image_bytes = base64.b64decode(signed["image"], validate=True)
+                    signature_image = Image(
+                        BytesIO(image_bytes),
+                        width=page_width / 3 - 12 * mm,
+                        height=14 * mm,
+                        kind="proportional",
+                    )
+                    cell_content.append(signature_image)
+                    cell_content.append(
+                        Paragraph(
+                            f"{_text(signed.get('signer_name'))}<br/>{_text(signed.get('signed_at'))}",
+                            styles["signature_meta"],
+                        )
+                    )
+                except (ValueError, TypeError):
+                    cell_content.append(Paragraph("Signature image unavailable", styles["signature_meta"]))
+            else:
+                cell_content.extend(
+                    [
+                        Spacer(1, 14 * mm),
+                        Paragraph("Not signed", styles["signature_meta"]),
+                    ]
+                )
+            signature_cells.append(cell_content)
+        signature_table = Table(
+            [signature_cells],
+            colWidths=[page_width / 3] * 3,
+            hAlign="LEFT",
+        )
+        signature_table.setStyle(
+            TableStyle(
+                [
+                    ("GRID", (0, 0), (-1, -1), 0.4, GRID),
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#fbfcfe")),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
+        )
+        story.extend(
+            [
+                Spacer(1, 3),
+                Paragraph("E-signatures", styles["record"]),
+                signature_table,
+            ]
+        )
         story.append(Spacer(1, 7 * mm))
 
     def draw_page(canvas, doc):

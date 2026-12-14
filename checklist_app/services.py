@@ -229,6 +229,7 @@ def build_structure_view(structure_id, data, items):
         "final_remark": data.get("final_remark", ""),
         "final_remark_updated_at": data.get("final_remark_updated_at"),
         "final_remark_updated_by": data.get("final_remark_updated_by"),
+        "signatures": data.get("signatures") or {},
         "checklist": rows,
         "counts": counts,
     }

@@ -157,6 +157,10 @@
   </section>
 
   {% if can_edit_structure %}
+    {% include "partials/signature_panel.html" with context %}
+  {% endif %}
+
+  {% if can_edit_structure %}
     <section class="final-remark-panel" aria-label="Final remark">
       <label class="remark-label" for="finalRemark">Final Remark</label>
       <textarea
@@ -195,4 +199,5 @@
   window.canEditStructure = {{ can_edit_structure | tojson }};
 </script>
 <script src="{{ url_for('static', filename='js/structure.js') }}"></script>
+<script src="{{ url_for('static', filename='js/signatures.js', v='1') }}"></script>
 {% endblock %}

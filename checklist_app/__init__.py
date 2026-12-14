@@ -54,6 +54,7 @@ from .equipment_services import (
     update_equipment_value,
 )
 from .pdf_exports import build_checklists_pdf, safe_pdf_filename
+from .signatures import SIGNATURE_ROLES, save_checklist_signature
 from .firebase_client import get_db, initialize_firebase
 from .qr import generate_equipment_qr_bytes, generate_qr_bytes, generate_qr_zip
 from .services import (
@@ -413,6 +414,7 @@ def create_app():
         payload["created_by"] = None
         payload["final_remark"] = ""
         payload["final_remark_updated_by"] = None
+        payload["signatures"] = {}
         payload["checklist"] = [
             {
                 "item_id": item.get("item_id"),
@@ -432,6 +434,7 @@ def create_app():
         payload["created_by"] = None
         payload["final_remark"] = ""
         payload["final_remark_updated_by"] = None
+        payload["signatures"] = {}
         payload["checklist"] = [
             {
                 "item_id": item.get("item_id"),
@@ -901,6 +904,11 @@ def create_app():
             "structure.html",
             structure=structure,
             can_edit_structure=can_edit_structure(structure),
+            can_edit=can_edit_structure(structure),
+            signature_roles=SIGNATURE_ROLES,
+            signature_endpoint=url_for(
+                "api_save_structure_signature", structure_id=structure["structure_id"], role="__role__"
+            ),
         )
 
     @app.get("/structure/<structure_id>/qr.png")
@@ -989,6 +997,27 @@ def create_app():
         clear_dashboard_cache()
         return jsonify(result)
 
+    @app.post("/api/structure/<structure_id>/signatures/<role>")
+    @login_required
+    def api_save_structure_signature(structure_id, role):
+        payload = request.get_json(silent=True) or {}
+        _structure, error_response, status = load_allowed_structure(structure_id)
+        if error_response:
+            return error_response, status
+        try:
+            signatures = save_checklist_signature(
+                db(), "structures", normalize_structure_id(structure_id), role, payload, g.user
+            )
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+        except Exception:
+            app.logger.exception("Structure signature update failed for %s", structure_id)
+            return jsonify({"error": "Could not save signature. Please try again."}), 500
+        if signatures is None:
+            return jsonify({"error": "Structure not found."}), 404
+        clear_dashboard_cache()
+        return jsonify({"signature": signatures})
+
     @app.get("/equipment/<equipment_id>")
     def equipment_page(equipment_id):
         equipment = get_equipment_checklist(db(), equipment_id)
@@ -1008,6 +1037,11 @@ def create_app():
             equipment=equipment,
             equipment_history=history,
             can_edit_equipment=editable,
+            can_edit=editable,
+            signature_roles=SIGNATURE_ROLES,
+            signature_endpoint=url_for(
+                "api_save_equipment_signature", equipment_id=equipment["equipment_id"], role="__role__"
+            ),
         )
 
     @app.get("/equipment/<equipment_id>/qr.png")
@@ -1325,6 +1359,27 @@ def create_app():
             return jsonify({"error": "Could not update final remark. Please try again."}), 500
         clear_dashboard_cache()
         return jsonify(result)
+
+    @app.post("/api/equipment/<equipment_id>/signatures/<role>")
+    @login_required
+    def api_save_equipment_signature(equipment_id, role):
+        payload = request.get_json(silent=True) or {}
+        _equipment, error_response, status = load_allowed_equipment(equipment_id)
+        if error_response:
+            return error_response, status
+        try:
+            signatures = save_checklist_signature(
+                db(), "equipment_checklists", normalize_equipment_id(equipment_id), role, payload, g.user
+            )
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+        except Exception:
+            app.logger.exception("Equipment signature update failed for %s", equipment_id)
+            return jsonify({"error": "Could not save signature. Please try again."}), 500
+        if signatures is None:
+            return jsonify({"error": "Checklist not found."}), 404
+        clear_dashboard_cache()
+        return jsonify({"signature": signatures})
 
     @app.post("/api/equipment/<equipment_id>/details")
     @login_required

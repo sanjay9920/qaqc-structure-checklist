@@ -250,6 +250,8 @@
   </section>
 
   {% if can_edit_equipment %}
+    {% include "partials/signature_panel.html" with context %}
+
     <section class="final-remark-panel" aria-label="Final remark">
       <label class="remark-label" for="finalRemark">Final Remark</label>
       <textarea id="finalRemark" class="form-control final-remark-input" rows="3" maxlength="2000" placeholder="Type final remark">{{ equipment.final_remark }}</textarea>
@@ -296,4 +298,5 @@
   window.canEditEquipment = {{ can_edit_equipment | tojson }};
 </script>
 <script src="{{ url_for('static', filename='js/equipment.js', v='10') }}"></script>
+<script src="{{ url_for('static', filename='js/signatures.js', v='1') }}"></script>
 {% endblock %}
