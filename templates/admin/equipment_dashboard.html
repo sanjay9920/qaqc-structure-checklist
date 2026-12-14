@@ -25,6 +25,10 @@
       <i class="bi bi-house" aria-hidden="true"></i>
       Home
     </a>
+    <a class="btn btn-danger" href="{{ url_for('admin_export_checklists_pdf', project=project, block=block, template_id=template.template_id) }}">
+      <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+      Download {{ template.name }} PDF
+    </a>
   </div>
 </div>
 
@@ -200,6 +204,7 @@
             <td class="text-end">
               <div class="table-actions">
                 <a class="btn btn-sm btn-outline-dark" href="{{ url_for('equipment_page', equipment_id=record.equipment_id) }}"><i class="bi bi-eye" aria-hidden="true"></i> Open</a>
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('admin_export_checklists_pdf', equipment_id=record.equipment_id) }}"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
                 <a class="btn btn-sm btn-outline-dark" href="{{ url_for('equipment_qr', equipment_id=record.equipment_id, download=1) }}" download="{{ record.equipment_id }}.png"><i class="bi bi-download" aria-hidden="true"></i> QR</a>
                 <form action="{{ url_for('admin_delete_equipment', equipment_id=record.equipment_id) }}" method="post" class="delete-equipment-form d-inline" data-equipment-id="{{ record.equipment_id }}">
                   <button class="btn btn-sm btn-danger" type="submit"><i class="bi bi-trash3" aria-hidden="true"></i> Delete permanently</button>

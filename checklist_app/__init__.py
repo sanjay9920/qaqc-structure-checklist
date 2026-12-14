@@ -53,6 +53,7 @@ from .equipment_services import (
     update_equipment_status,
     update_equipment_value,
 )
+from .pdf_exports import build_checklists_pdf, safe_pdf_filename
 from .firebase_client import get_db, initialize_firebase
 from .qr import generate_equipment_qr_bytes, generate_qr_bytes, generate_qr_zip
 from .services import (
@@ -2174,6 +2175,76 @@ def create_app():
             mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             as_attachment=True,
             download_name="quality-checklist-export.xlsx",
+        )
+
+    @app.get("/admin/export/checklists.pdf")
+    @login_required
+    def admin_export_checklists_pdf():
+        project_id, block_id = normalize_scope(
+            request.args.get("project", "").strip(),
+            request.args.get("block", "").strip(),
+        )
+        equipment_id = normalize_equipment_id(request.args.get("equipment_id", ""))
+        structure_id = normalize_structure_id(request.args.get("structure_id", "").strip())
+        template_id = request.args.get("template_id", "").strip().lower()
+        structures = []
+        equipment_records = []
+
+        if equipment_id:
+            record = get_equipment_checklist(db(), equipment_id)
+            if not record:
+                return Response("Checklist record not found.", status=404)
+            access_error = require_project_access(record.get("project", ""))
+            if access_error:
+                return access_error
+            equipment_records = [record]
+            project_id = record.get("project", "")
+            block_id = record.get("block", "")
+        elif structure_id:
+            record = get_structure(db(), structure_id)
+            if not record:
+                return Response("Structure checklist not found.", status=404)
+            access_error = require_project_access(record.get("project", ""))
+            if access_error:
+                return access_error
+            structures = [record]
+            project_id = record.get("project", "")
+            block_id = record.get("block", "")
+        else:
+            if template_id and not get_equipment_template(template_id):
+                return Response("Checklist type not found.", status=404)
+            if not project_id and not (g.user.get("is_admin") or g.user.get("all_projects")):
+                return dashboard_access_denied_response(project_id)
+            access_error = require_project_access(project_id)
+            if access_error:
+                return access_error
+            if not template_id:
+                structures = list_structures(db(), project=project_id, block=block_id)
+            equipment_records = list_equipment_checklists(
+                db(), project=project_id, block=block_id, template_id=template_id or None
+            )
+
+        project_display = get_project_display_name(db(), project_id) if project_id else "All Projects"
+        scope_parts = [project_display]
+        if block_id:
+            scope_parts.append(f"Block {display_block(block_id)}")
+        if template_id:
+            template = get_equipment_template(template_id)
+            if template:
+                scope_parts.append(template["name"])
+        scope_label = " / ".join(scope_parts)
+        pdf = build_checklists_pdf(
+            structures,
+            equipment_records,
+            scope_label=scope_label,
+            project_name=project_display if project_id else "",
+        )
+        filename = f"{safe_pdf_filename(scope_label)}-checklists.pdf"
+        return send_file(
+            pdf,
+            mimetype="application/pdf",
+            as_attachment=True,
+            download_name=filename,
         )
 
     return app

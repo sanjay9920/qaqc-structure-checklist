@@ -52,6 +52,17 @@
         <i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i>
         Excel
       </a>
+      <a class="btn btn-danger" href="{{ url_for('admin_export_checklists_pdf', project=project, block=block) }}">
+        <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+        All Checklists PDF
+      </a>
+    </div>
+  {% elif current_user.is_admin or current_user.all_projects %}
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-danger" href="{{ url_for('admin_export_checklists_pdf') }}">
+        <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+        All Projects PDF
+      </a>
     </div>
   {% endif %}
 </div>
