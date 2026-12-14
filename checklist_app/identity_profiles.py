@@ -23,6 +23,107 @@ TEST_KEYWORDS = (
 )
 
 PROFILE_FIELDS = {
+    "mechanical": [
+        {
+            "key": "location_reference",
+            "label": "Location",
+            "placeholder": "Enter site location",
+        },
+        {"key": "area", "label": "Area", "placeholder": "Enter area"},
+        {"key": "pitch", "label": "Pitch", "placeholder": "Enter tracker pitch"},
+        {
+            "key": "row_ids",
+            "label": "Tracker Row IDs",
+            "placeholder": "Enter tracker row IDs",
+        },
+        {
+            "key": "civil_mechanical_name",
+            "label": "Civil & Mechanical Name",
+            "placeholder": "Enter name",
+        },
+        {
+            "key": "civil_mechanical_date",
+            "label": "Civil & Mechanical Date",
+            "placeholder": "Select date",
+            "input_type": "date",
+        },
+        {
+            "key": "civil_mechanical_signature",
+            "label": "Civil & Mechanical Signature / Reference",
+            "placeholder": "Enter signature or reference",
+        },
+        {"key": "electrical_name", "label": "Electrical Name", "placeholder": "Enter name"},
+        {
+            "key": "electrical_date",
+            "label": "Electrical Date",
+            "placeholder": "Select date",
+            "input_type": "date",
+        },
+        {
+            "key": "electrical_signature",
+            "label": "Electrical Signature / Reference",
+            "placeholder": "Enter signature or reference",
+        },
+        {"key": "quality_name", "label": "Quality Name", "placeholder": "Enter name"},
+        {
+            "key": "quality_date",
+            "label": "Quality Date",
+            "placeholder": "Select date",
+            "input_type": "date",
+        },
+        {
+            "key": "quality_signature",
+            "label": "Quality Signature / Reference",
+            "placeholder": "Enter signature or reference",
+        },
+        {"key": "site_in_charge_name", "label": "Site In-charge Name", "placeholder": "Enter name"},
+        {
+            "key": "site_in_charge_date",
+            "label": "Site In-charge Date",
+            "placeholder": "Select date",
+            "input_type": "date",
+        },
+        {
+            "key": "site_in_charge_signature",
+            "label": "Site In-charge Signature / Reference",
+            "placeholder": "Enter signature or reference",
+        },
+    ],
+    "precommissioning": [
+        {
+            "key": "site_address",
+            "label": "Site Address",
+            "placeholder": "Enter site address",
+        },
+        {
+            "key": "comm_box_number",
+            "label": "Communication Box No.",
+            "placeholder": "Enter communication box number",
+        },
+        {
+            "key": "tracker_count",
+            "label": "Trackers - Nos.",
+            "placeholder": "Enter tracker quantity",
+        },
+        {"key": "longitude", "label": "Longitude", "placeholder": "Enter longitude"},
+        {"key": "latitude", "label": "Latitude", "placeholder": "Enter latitude"},
+        {
+            "key": "customer_representative",
+            "label": "Customer Representative",
+            "placeholder": "Enter customer representative name",
+        },
+        {
+            "key": "customer_signature_reference",
+            "label": "Customer Representative Signature / Reference",
+            "placeholder": "Enter signature or reference",
+        },
+        {
+            "key": "customer_signature_date",
+            "label": "Customer Signature Date",
+            "placeholder": "Select date",
+            "input_type": "date",
+        },
+    ],
     "tracker": [
         {
             "key": "mcu_number",
@@ -126,6 +227,10 @@ def _profile_type(template):
     name = str(template.get("name") or "").lower()
     if template_id == "tracker-checklist":
         return "tracker"
+    if template_id == "mechanical-checklist":
+        return "mechanical"
+    if template_id == "pre-commissioning-checklist":
+        return "precommissioning"
     if template_id in CABLE_TEMPLATE_IDS:
         return "cable"
     if any(keyword in template_id or keyword in name for keyword in TEST_KEYWORDS):
@@ -147,6 +252,16 @@ def get_identity_profile(template):
     if profile_type == "tracker":
         primary_label = "Node Controller ID / Tracker No."
         primary_placeholder = "e.g. TRACKER-001 or NC-001"
+        specification_label = "Tracker Model / Specification"
+        specification_placeholder = "Enter tracker model or specification"
+    elif profile_type == "mechanical":
+        primary_label = "Tracker ID"
+        primary_placeholder = "e.g. TRK-001"
+        specification_label = "Tracker Model / Specification"
+        specification_placeholder = "Enter tracker model or specification"
+    elif profile_type == "precommissioning":
+        primary_label = "Tracker ID / Comm. Box No."
+        primary_placeholder = "Enter tracker ID or communication box number"
         specification_label = "Tracker Model / Specification"
         specification_placeholder = "Enter tracker model or specification"
     elif profile_type == "cable":

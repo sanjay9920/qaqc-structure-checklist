@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "template_count": 46,
+  "version": 5,
+  "template_count": 48,
   "templates": [
     {
       "template_id": "cable-laying",
@@ -16209,7 +16209,15 @@
           "check_type": "Visual",
           "acceptance_criteria": "Cable size and type shall match the approved drawing; positive and negative polarity shall be identified correctly",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Observation / Result", "unit": "", "placeholder": "Enter cable size, type and polarity", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter cable size, type and polarity",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Observation / Result",
           "value_hint": "Enter cable size, type and polarity"
@@ -16221,7 +16229,15 @@
           "check_type": "Measurement",
           "acceptance_criteria": "Cable shall be free from damage and stripped to the connector manufacturer's specified length",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Stripping Length / Observation", "unit": "mm", "placeholder": "Enter stripping length and observation", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Stripping Length / Observation",
+              "unit": "mm",
+              "placeholder": "Enter stripping length and observation",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Stripping Length / Observation",
           "value_hint": "Enter stripping length and observation"
@@ -16233,7 +16249,15 @@
           "check_type": "Visual",
           "acceptance_criteria": "Male/female connector, contact and cable size shall be compatible and from an approved make",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Connector Make / Observation", "unit": "", "placeholder": "Enter connector make and observation", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Connector Make / Observation",
+              "unit": "",
+              "placeholder": "Enter connector make and observation",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Connector Make / Observation",
           "value_hint": "Enter connector make and observation"
@@ -16245,7 +16269,15 @@
           "check_type": "Visual",
           "acceptance_criteria": "Contact shall be crimped with the approved calibrated tool and the conductor shall be fully inserted",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Tool ID / Observation", "unit": "", "placeholder": "Enter crimping tool ID and observation", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Tool ID / Observation",
+              "unit": "",
+              "placeholder": "Enter crimping tool ID and observation",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Tool ID / Observation",
           "value_hint": "Enter crimping tool ID and observation"
@@ -16257,7 +16289,15 @@
           "check_type": "Test",
           "acceptance_criteria": "Crimped contact shall pass the specified pull test without movement or damage",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Pull Test Result", "unit": "", "placeholder": "Enter pull test result", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Pull Test Result",
+              "unit": "",
+              "placeholder": "Enter pull test result",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Pull Test Result",
           "value_hint": "Enter pull test result"
@@ -16269,7 +16309,15 @@
           "check_type": "Visual",
           "acceptance_criteria": "Seal, gland nut and connector housing shall be assembled completely and locked as recommended by the manufacturer",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Observation / Result", "unit": "", "placeholder": "Enter assembly and locking observation", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter assembly and locking observation",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Observation / Result",
           "value_hint": "Enter assembly and locking observation"
@@ -16281,7 +16329,15 @@
           "check_type": "Visual",
           "acceptance_criteria": "Connectors shall be fully mated with an audible lock and no cross-mating of incompatible connectors",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Observation / Result", "unit": "", "placeholder": "Enter connector mating observation", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter connector mating observation",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Observation / Result",
           "value_hint": "Enter connector mating observation"
@@ -16293,7 +16349,15 @@
           "check_type": "Test",
           "acceptance_criteria": "Polarity and continuity shall be correct as per approved schematic",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Test Result / Reading", "unit": "", "placeholder": "Enter polarity and continuity result", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Test Result / Reading",
+              "unit": "",
+              "placeholder": "Enter polarity and continuity result",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Test Result / Reading",
           "value_hint": "Enter polarity and continuity result"
@@ -16305,7 +16369,15 @@
           "check_type": "Visual",
           "acceptance_criteria": "Cable shall be dressed without sharp bends, tension or unsupported connector load",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Observation / Result", "unit": "", "placeholder": "Enter dressing and bend radius observation", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter dressing and bend radius observation",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Observation / Result",
           "value_hint": "Enter dressing and bend radius observation"
@@ -16317,7 +16389,15 @@
           "check_type": "Visual",
           "acceptance_criteria": "Cable tags, source, destination and polarity identification shall match the approved drawing",
           "section": "",
-          "measurement_fields": [{"key": "observation", "label": "Cable ID / Observation", "unit": "", "placeholder": "Enter cable ID and observation", "default": ""}],
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Cable ID / Observation",
+              "unit": "",
+              "placeholder": "Enter cable ID and observation",
+              "default": ""
+            }
+          ],
           "value_enabled": true,
           "value_label": "Cable ID / Observation",
           "value_hint": "Enter cable ID and observation"
@@ -16564,6 +16644,1464 @@
           "value_enabled": true,
           "value_label": "Primary Table Screw Quantity",
           "value_hint": "Enter actual primary table screw quantity"
+        }
+      ]
+    },
+    {
+      "template_id": "mechanical-checklist",
+      "name": "Mechanical Checklist - Tracker Installation",
+      "source_sheet": "Mechanical Checklist Rev.01",
+      "format_no": "",
+      "order": 470,
+      "points": [
+        {
+          "item_id": "point-001",
+          "label": "All fasteners installed with recommended size, torque and torque mark (refer to installation manual).",
+          "order": 10,
+          "check_type": "Measurement",
+          "acceptance_criteria": "M20 - 290 Nm; M16 - 210 Nm; M12 - 80 Nm; M12*200 torque connector - 50 Nm; M10 - 40 Nm; M8 - 15 Nm; M8*60 control box - 10 Nm; M6 - 8 Nm; M4 - 1.5 Nm. Refer to installation manual.",
+          "section": "Torque / Checking",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-002",
+          "label": "M8*60 fasteners for the control box tightened to specified torque.",
+          "order": 20,
+          "check_type": "Measurement",
+          "acceptance_criteria": "10 Nm.",
+          "section": "Torque / Checking",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-003",
+          "label": "M12*200 torque tube connector tightened to specified torque.",
+          "order": 30,
+          "check_type": "Measurement",
+          "acceptance_criteria": "50 Nm.",
+          "section": "Torque / Checking",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-004",
+          "label": "Residual torque values on M10-M12 bolts checked.",
+          "order": 40,
+          "check_type": "Visual",
+          "acceptance_criteria": "Within +/-10% of targeted tightening torque.",
+          "section": "Torque / Checking",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-005",
+          "label": "Residual torque values on M16-M20 bolts checked.",
+          "order": 50,
+          "check_type": "Visual",
+          "acceptance_criteria": "Within +/-15% of targeted tightening torque.",
+          "section": "Torque / Checking",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-006",
+          "label": "Drive post installation tolerance checked.",
+          "order": 60,
+          "check_type": "Measurement",
+          "acceptance_criteria": "38 +/- 25 mm.",
+          "section": "Post Piling",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-007",
+          "label": "General post and drive post height above FGL checked.",
+          "order": 70,
+          "check_type": "Measurement",
+          "acceptance_criteria": "General post: 1233 mm; Drive post: 1195 mm.",
+          "section": "Post Piling",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-008",
+          "label": "For continuous slope, general post open face is on the higher side and web faces on the lower side.",
+          "order": 80,
+          "check_type": "Visual",
+          "acceptance_criteria": "As described in the source checklist.",
+          "section": "Post Piling",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-009",
+          "label": "Pile specifications and tolerances checked against GA drawing and installation manual.",
+          "order": 90,
+          "check_type": "Visual",
+          "acceptance_criteria": "Refer to GA drawing and installation manual.",
+          "section": "Post Piling",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-010",
+          "label": "Slew drive seat installed at the specified angle.",
+          "order": 100,
+          "check_type": "Measurement",
+          "acceptance_criteria": "+/-0 degrees.",
+          "section": "Drive Seat",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-011",
+          "label": "Post and torque tube installation checked against GA drawing (exterior and interior).",
+          "order": 110,
+          "check_type": "Visual",
+          "acceptance_criteria": "Refer to GA drawing.",
+          "section": "Drive Seat",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-012",
+          "label": "Post seat installed with respect to slew drive seat angle.",
+          "order": 120,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Spherical Bearing Housing Assembly and Post Seat",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-013",
+          "label": "Bearing housing locked properly with two plastic bearing stoppers.",
+          "order": 130,
+          "check_type": "Visual",
+          "acceptance_criteria": "2 stoppers.",
+          "section": "Spherical Bearing Housing Assembly and Post Seat",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-014",
+          "label": "M12 big plain washer placed for slotted holes.",
+          "order": 140,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Spherical Bearing Housing Assembly and Post Seat",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-015",
+          "label": "Grounding cable installed at both tracker ends with sufficient length across full tracking range.",
+          "order": 150,
+          "check_type": "Visual",
+          "acceptance_criteria": "Full tracking range.",
+          "section": "Spherical Bearing Housing Assembly and Post Seat",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-016",
+          "label": "Four 4.8*30 rivets installed at the side of each spherical bearing.",
+          "order": 160,
+          "check_type": "Visual",
+          "acceptance_criteria": "4 rivets; refer to installation manual.",
+          "section": "Spherical Bearing Housing Assembly and Post Seat",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-017",
+          "label": "Slew drive installed on the correct piers.",
+          "order": 170,
+          "check_type": "Visual",
+          "acceptance_criteria": "Refer to installation manual.",
+          "section": "Slew Drive Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-018",
+          "label": "Master and slave slew drives aligned at the same level from the initial reference.",
+          "order": 180,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Slew Drive Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-019",
+          "label": "Slew drive motor faces south.",
+          "order": 190,
+          "check_type": "Visual",
+          "acceptance_criteria": "South direction.",
+          "section": "Slew Drive Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-020",
+          "label": "Motor checked for impact or external-force damage.",
+          "order": 200,
+          "check_type": "Visual",
+          "acceptance_criteria": "No damage.",
+          "section": "Slew Drive Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-021",
+          "label": "Motor cable dressing checked and sufficient length retained at binding and fixing point.",
+          "order": 210,
+          "check_type": "Visual",
+          "acceptance_criteria": "Sufficient length for tracker movement.",
+          "section": "Slew Drive Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-022",
+          "label": "Motor cable bending radius checked.",
+          "order": 220,
+          "check_type": "Measurement",
+          "acceptance_criteria": "More than 50 mm.",
+          "section": "Slew Drive Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-023",
+          "label": "Correct size torque tube installed.",
+          "order": 230,
+          "check_type": "Visual",
+          "acceptance_criteria": "Refer to GA drawing.",
+          "section": "Torque Tube Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-024",
+          "label": "M12*45 bolt torque sequence starts from torque tube bottom and angle difference at joint parts checked.",
+          "order": 240,
+          "check_type": "Measurement",
+          "acceptance_criteria": "Angle difference less than 0.3 degrees.",
+          "section": "Torque Tube Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-025",
+          "label": "Torque tube alignment checked for tracker operation and reduced motor overload.",
+          "order": 250,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Torque Tube Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-026",
+          "label": "Tracker twist tolerance checked.",
+          "order": 260,
+          "check_type": "Measurement",
+          "acceptance_criteria": "Under +/-3 degrees.",
+          "section": "Torque Tube Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-027",
+          "label": "Torque tube alignment and module alignment checked during their respective assemblies.",
+          "order": 270,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Torque Tube Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-028",
+          "label": "Maximum deviation angle at torque tube end linked to slew drive checked after installation.",
+          "order": 280,
+          "check_type": "Measurement",
+          "acceptance_criteria": "Not greater than 1 degree.",
+          "section": "Torque Tube Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-029",
+          "label": "Purlins secured with torque and torque mark; U-bolt thread maintained equally.",
+          "order": 290,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Purlin Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-030",
+          "label": "Purlin gasket installed.",
+          "order": 300,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Purlin Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-031",
+          "label": "Purlin and gasket installation checked throughout tracker.",
+          "order": 310,
+          "check_type": "Visual",
+          "acceptance_criteria": "Throughout the tracker.",
+          "section": "Purlin Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-032",
+          "label": "Transmission shaft assembly installed with proper length and alignment.",
+          "order": 320,
+          "check_type": "Visual",
+          "acceptance_criteria": "Refer to GA drawing.",
+          "section": "Transmission Shaft Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-033",
+          "label": "All fasteners torqued and torque marked.",
+          "order": 330,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Transmission Shaft Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-034",
+          "label": "Cotter pin split and secured with pivot pin.",
+          "order": 340,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Transmission Shaft Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-035",
+          "label": "Alignment with respect to the space at SD checked.",
+          "order": 350,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Transmission Shaft Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-036",
+          "label": "Tube covers installed on both ends of the tracker.",
+          "order": 360,
+          "check_type": "Visual",
+          "acceptance_criteria": "Both tracker ends.",
+          "section": "Tube Cover",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-037",
+          "label": "Loctite sealant applied on 10 threads of M16*35 torque tube connecting bolt; threads are free of debris.",
+          "order": 370,
+          "check_type": "Visual",
+          "acceptance_criteria": "10 threads; no debris.",
+          "section": "Loctite",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-038",
+          "label": "Grounding cables installed on the two general posts at both tracker ends.",
+          "order": 380,
+          "check_type": "Visual",
+          "acceptance_criteria": "Both tracker ends.",
+          "section": "Grounding Cable",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-039",
+          "label": "Grounding cable installed at the control box.",
+          "order": 390,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Grounding Cable",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-040",
+          "label": "Modules placed in stow position (30 facing prevailing wind direction) after installation and torque.",
+          "order": 400,
+          "check_type": "Visual",
+          "acceptance_criteria": "As stated in the source checklist.",
+          "section": "Module Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-041",
+          "label": "Modules installed only after dampers are installed and secured.",
+          "order": 410,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Module Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-042",
+          "label": "Module installation starts from the center slew drive and proceeds outward (south and north).",
+          "order": 420,
+          "check_type": "Visual",
+          "acceptance_criteria": "Center towards south and north.",
+          "section": "Module Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-043",
+          "label": "Clearance from module edge to FGL maintained for full tracker operating range.",
+          "order": 430,
+          "check_type": "Measurement",
+          "acceptance_criteria": "500 mm.",
+          "section": "Module Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-044",
+          "label": "Grounding washer placed on the same side of each panel.",
+          "order": 440,
+          "check_type": "Visual",
+          "acceptance_criteria": "Each panel.",
+          "section": "Module Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-045",
+          "label": "AI Controller box located close to the motor.",
+          "order": 450,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "CB and Antenna Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-046",
+          "label": "All accessories installed as per installation manual without damage.",
+          "order": 460,
+          "check_type": "Visual",
+          "acceptance_criteria": "No damage.",
+          "section": "CB and Antenna Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-047",
+          "label": "AI Controller box emergency push button and DC switch checked in TURN-OFF state.",
+          "order": 470,
+          "check_type": "Visual",
+          "acceptance_criteria": "TURN-OFF.",
+          "section": "CB and Antenna Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-048",
+          "label": "Antenna placed behind the motor on slew drive.",
+          "order": 480,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "CB and Antenna Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-049",
+          "label": "Cable routing and dressing allow full tracker range operation.",
+          "order": 490,
+          "check_type": "Visual",
+          "acceptance_criteria": "Full tracker range.",
+          "section": "CB and Antenna Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-050",
+          "label": "Electrical wiring dressing from PV string and motor to AI-2 CB checked.",
+          "order": 500,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Electrical Wiring",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-051",
+          "label": "Motor cable secured with cable ties and cable loop radius checked.",
+          "order": 510,
+          "check_type": "Measurement",
+          "acceptance_criteria": "Larger than 50 mm.",
+          "section": "Electrical Wiring",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-052",
+          "label": "DC extension cable and Y/T connectors properly terminated.",
+          "order": 520,
+          "check_type": "Visual",
+          "acceptance_criteria": "Refer to installation manual.",
+          "section": "Electrical Wiring",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-053",
+          "label": "Damper mounting plate tightening sequence followed.",
+          "order": 530,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Damper",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-054",
+          "label": "Dampers installed as per GA drawings and face east.",
+          "order": 540,
+          "check_type": "Visual",
+          "acceptance_criteria": "East-facing.",
+          "section": "Damper",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-055",
+          "label": "Damper orientation checked perpendicular to torque tube.",
+          "order": 550,
+          "check_type": "Visual",
+          "acceptance_criteria": "Perpendicular.",
+          "section": "Damper",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-056",
+          "label": "Dampers on a tracker set have consistent orientation and are installed downhill (N/S).",
+          "order": 560,
+          "check_type": "Visual",
+          "acceptance_criteria": "As stated in the source checklist.",
+          "section": "Damper",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-057",
+          "label": "Wind sensor post foundation type matches project design and embedment is checked.",
+          "order": 570,
+          "check_type": "Measurement",
+          "acceptance_criteria": "Embedment 1800 mm.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-058",
+          "label": "Communication box and antenna maximum height checked.",
+          "order": 580,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-059",
+          "label": "Wind sensor face points north and wind sensor direction is downward.",
+          "order": 590,
+          "check_type": "Visual",
+          "acceptance_criteria": "North-facing; sensor direction downside.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-060",
+          "label": "Communication box assembly cable dressing checked.",
+          "order": 600,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-061",
+          "label": "All fasteners torqued and torque marked.",
+          "order": 610,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-062",
+          "label": "Earthing checked.",
+          "order": 620,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-063",
+          "label": "PU foam applied to all cable glands.",
+          "order": 630,
+          "check_type": "Visual",
+          "acceptance_criteria": "All cable glands.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-064",
+          "label": "Wind cup center height from ground checked.",
+          "order": 640,
+          "check_type": "Measurement",
+          "acceptance_criteria": "5.85 +/- 0.3 m.",
+          "section": "Communication Box Assembly",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Measured Value / Observation",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Measured Value / Observation",
+          "value_hint": "Enter actual measurement or inspection result"
+        }
+      ]
+    },
+    {
+      "template_id": "pre-commissioning-checklist",
+      "name": "Pre-Commissioning Checklist - Tracker",
+      "source_sheet": "Pre-Commissioning Checklist",
+      "format_no": "",
+      "order": 480,
+      "points": [
+        {
+          "item_id": "point-001",
+          "label": "Mechanical checklist is complete.",
+          "order": 10,
+          "check_type": "Visual",
+          "acceptance_criteria": "Mechanical checklist complete.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-002",
+          "label": "Slew drives installed as per manual.",
+          "order": 20,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-003",
+          "label": "Modules installed, fastened and aligned properly.",
+          "order": 30,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-004",
+          "label": "Control box and communication box installed as per layout and installation manual.",
+          "order": 40,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per layout and installation manual.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-005",
+          "label": "Part assembly completed (e.g. antenna installed, motor connected to control box, grounding cables and wind sensors).",
+          "order": 50,
+          "check_type": "Visual",
+          "acceptance_criteria": "As per installation manual.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-006",
+          "label": "Input voltage provided to control box.",
+          "order": 60,
+          "check_type": "Functional",
+          "acceptance_criteria": "300 V-1000 V DC.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-007",
+          "label": "PV wire management completed to allow tracker rotation of +/-60 degrees and full tracking range.",
+          "order": 70,
+          "check_type": "Functional",
+          "acceptance_criteria": "+/-60 degrees and full tracking range.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
+        },
+        {
+          "item_id": "point-008",
+          "label": "No mechanical obstructions prevent tracker rotation of +/-60 degrees and full tracking range.",
+          "order": 80,
+          "check_type": "Functional",
+          "acceptance_criteria": "No obstruction across +/-60 degrees and full tracking range.",
+          "section": "Pre-Commissioning Readiness",
+          "measurement_fields": [
+            {
+              "key": "observation",
+              "label": "Observation / Result",
+              "unit": "",
+              "placeholder": "Enter actual measurement or inspection result",
+              "default": ""
+            }
+          ],
+          "value_enabled": true,
+          "value_label": "Observation / Result",
+          "value_hint": "Enter actual measurement or inspection result"
         }
       ]
     }
