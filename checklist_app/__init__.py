@@ -905,6 +905,7 @@ def create_app():
             structure=structure,
             can_edit_structure=can_edit_structure(structure),
             can_edit=can_edit_structure(structure),
+            signatures=structure.get("signatures") or {},
             signature_roles=SIGNATURE_ROLES,
             signature_endpoint=url_for(
                 "api_save_structure_signature", structure_id=structure["structure_id"], role="__role__"
@@ -1038,6 +1039,7 @@ def create_app():
             equipment_history=history,
             can_edit_equipment=editable,
             can_edit=editable,
+            signatures=equipment.get("signatures") or {},
             signature_roles=SIGNATURE_ROLES,
             signature_endpoint=url_for(
                 "api_save_equipment_signature", equipment_id=equipment["equipment_id"], role="__role__"
